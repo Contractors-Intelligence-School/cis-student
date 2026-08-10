@@ -14,6 +14,7 @@ import { useCallback, useEffect, useState, type SyntheticEvent } from "react";
 
 import { CslbApplicationProgressPanel } from "@/components/cslb-application-progress";
 import { ExamDateEditor } from "@/components/exam-date-editor";
+import { IApplicationActionLink } from "@/components/iapplication-action-link";
 import type { DashboardPayload } from "@/lib/dashboard/types";
 import { checklistMap, emptyChecklist } from "@/lib/iapplication/checklist";
 import {
@@ -284,7 +285,13 @@ export function IApplicationJourney({
 
               {applicationAction ? (
                 <p className={`application-owner owner-${applicationAction.owner.toLowerCase()}`}>
-                  {applicationAction.owner === "STUDENT" ? "Your action" : `${applicationAction.owner} step`}: {applicationAction.title}
+                  <span>
+                    {applicationAction.owner === "STUDENT" ? "Your action" : `${applicationAction.owner} step`}: {applicationAction.title}
+                  </span>
+                  <IApplicationActionLink
+                    action={applicationAction}
+                    className="application-owner-link"
+                  />
                 </p>
               ) : null}
 

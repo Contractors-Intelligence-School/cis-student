@@ -23,6 +23,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import type { User } from "@/lib/api/types";
+import { IApplicationActionLink } from "@/components/iapplication-action-link";
 import { IApplicationJourney } from "@/components/iapplication-journey";
 import type { DashboardPayload } from "@/lib/dashboard/types";
 import { hasIApplicationAccess, isDemoAccount } from "@/lib/domain/demo";
@@ -423,7 +424,12 @@ export function Dashboard() {
           <h2 id="next-step-title">{nextStepTitle}</h2>
           <span>{nextStepDescription}</span>
         </div>
-        {actionPresentation ? (
+        {actionPresentation?.url ? (
+          <IApplicationActionLink
+            action={data.iApplication?.actionCenter?.primary_action}
+            className="next-step-button"
+          />
+        ) : actionPresentation ? (
           <span className={`next-step-state ${actionPresentation.tone}`}>{actionPresentation.label}</span>
         ) : showsApplicationStatus ? (
           <span className={`next-step-state ${iApplicationAvailability === "unavailable" ? "unavailable" : "owner-cis"}`}>

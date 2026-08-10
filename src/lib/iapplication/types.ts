@@ -37,6 +37,7 @@ export type IApplicationAction = {
   priority?: number | null;
   student_blocking?: boolean;
   title: string;
+  url?: string | null;
 };
 
 export type IApplicationActionApplication = {

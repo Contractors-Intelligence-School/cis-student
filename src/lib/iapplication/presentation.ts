@@ -86,6 +86,7 @@ export function presentAction(action: IApplicationAction | null | undefined): {
   label: string;
   tone: "complete" | "owner-cis" | "owner-cslb" | "owner-student";
   title: string;
+  url: string | null;
 } | null {
   if (!action) return null;
 
@@ -107,6 +108,7 @@ export function presentAction(action: IApplicationAction | null | undefined): {
     ...ownerPresentation[owner],
     description: action.description?.trim() || ownerPresentation[owner].description,
     title: action.title,
+    url: owner === "STUDENT" ? action.url?.trim() || null : null,
   };
 }
 

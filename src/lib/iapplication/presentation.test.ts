@@ -94,6 +94,30 @@ describe("iApplication dashboard presentation", () => {
     ).toMatchObject({ label: "CIS is working", tone: "owner-cis" });
   });
 
+  it("presents a destination only for a student-owned action", () => {
+    expect(
+      presentAction({
+        code: "SCHEDULE_EXAMS",
+        owner: "STUDENT",
+        student_blocking: true,
+        title: "Schedule the required exams",
+        url: "https://apps.contractorsischool.com/?packetId=application-1",
+      }),
+    ).toMatchObject({
+      url: "https://apps.contractorsischool.com/?packetId=application-1",
+    });
+
+    expect(
+      presentAction({
+        code: "INTERNAL_REVIEW",
+        owner: "CIS",
+        student_blocking: false,
+        title: "Application review is in progress",
+        url: "https://unexpected.example.test",
+      }),
+    ).toMatchObject({ url: null });
+  });
+
   it("does not count negative normalized states as completed milestones", () => {
     const progress = cslbApplicationProgress(application(11, {
       form_progress: { percent_complete: 0 },
